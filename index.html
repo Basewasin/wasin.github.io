@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วงจรอับ (Deadlock) | สื่อการสอนระบบปฏิบัติการเชิงโต้ตอบ</title>
+  <meta name="description" content="เรียนรู้เรื่องวงจรอับ (Deadlock) ของระบบปฏิบัติการผ่านแผนภาพเชิงโต้ตอบ เกมการสอนที่ท้าทาย และแบบทดสอบแสนสนุกในธีมสีอบอุ่น สบายตา">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navbar -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <div class="logo-icon">💾</div>
+        <span>OS Deadlock Learning</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">หน้าแรก</a></li>
+          <li><a href="#objectives">วัตถุประสงค์</a></li>
+          <li><a href="#concepts">บทเรียนหลัก</a></li>
+          <li><a href="#rag">แผนภาพ RAG</a></li>
+          <li><a href="#game">เกมการสอน</a></li>
+          <li><a href="#quiz">แบบทดสอบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Operating System Interactive Media</span>
+        <h1 class="hero-title">เข้าใจเรื่อง วงจรอับ (Deadlock) ให้ง่ายและสนุก</h1>
+        <p class="hero-desc">
+          มาร่วมค้นพบสภาวะทางตันที่เกิดขึ้นในระบบคอมพิวเตอร์เมื่อทรัพยากรไม่เพียงพอ เรียนรู้จากกรณีศึกษาจำลอง แผนภาพอินเทอร์แอคทีฟ และสวมบทบาทเป็นผู้จัดสรรทรัพยากรในเกมจำลอง!
+        </p>
+        <div class="hero-actions">
+          <a href="#concepts" class="btn btn-primary">เริ่มเรียนรู้บทเรียน</a>
+          <a href="#game" class="btn btn-secondary">ท้าทายเกมการจัดสรร</a>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="circle-decor circle-1"></div>
+        <div class="circle-decor circle-2"></div>
+        <div class="hero-visual-card">
+          <div class="hero-visual-header">
+            <span>💻 OS System Monitor</span>
+            <span style="color: var(--color-danger); font-weight: 700; animation: pulse 1.5s infinite;">● System Blocked</span>
+          </div>
+          <div style="text-align: center; padding: 10px 0;">
+            <span style="font-size: 3rem;">⛓️</span>
+            <h3 style="margin-top: 10px; font-size: 1.2rem;">ตรวจพบสภาวะเดดล็อก</h3>
+            <p style="font-size: 0.85rem; margin-top: 8px;">โปรเซส A กำลังรอ โปรเซส B<br>โปรเซส B กำลังรอ โปรเซส A</p>
+          </div>
+          <div style="border-top: 1px solid var(--border-color); margin-top: 20px; padding-top: 15px; display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span>CPU Usage: 0% (Idle)</span>
+            <span style="color: var(--color-danger); font-weight: 600;">Safe State: False</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives Section -->
+  <section class="section" id="objectives">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">วัตถุประสงค์การเรียนรู้</h2>
+        <p class="section-subtitle">สิ่งที่ผู้เรียนจะได้รับหลังจากศึกษาผ่านสื่อการสอนชุดนี้</p>
+      </div>
+      <div class="objectives-grid">
+        <!-- Card 1 -->
+        <div class="obj-card">
+          <div class="obj-icon">💡</div>
+          <h3>เข้าใจนิยามและสาเหตุ</h3>
+          <p>สามารถอธิบายความหมายของวงจรอับ (Deadlock) และวิเคราะห์สถานการณ์จำลองในชีวิตประจำวันรวมถึงในคอมพิวเตอร์ที่นำไปสู่สภาวะนี้ได้</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="obj-card">
+          <div class="obj-icon">🧩</div>
+          <h3>อธิบาย 4 เงื่อนไขหลัก</h3>
+          <p>สามารถจำแนกเงื่อนไขสำคัญ 4 ประการ (Coffman Conditions) ที่เป็นองค์ประกอบทำให้เกิด Deadlock ได้อย่างถูกต้องและเข้าใจง่าย</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="obj-card">
+          <div class="obj-icon">🛡️</div>
+          <h3>ประยุกต์ใช้วิธีการแก้ปัญหา</h3>
+          <p>เข้าใจแนวคิดการป้องกัน (Prevention) การหลีกเลี่ยง (Avoidance) การตรวจจับและกู้คืน (Detection & Recovery) รวมถึงจำลองการตัดสินใจผ่านตัวเกมการจัดสรร</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Concepts Section -->
+  <section class="section section-alt" id="concepts">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">บทเรียนหลัก: วงจรอับ (Deadlock)</h2>
+        <p class="section-subtitle">ความรู้พื้นฐานและอุปมาอุปไมยเพื่อให้มองเห็นภาพสภาวะทางตันได้อย่างชัดเจน</p>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <h3 style="font-size: 1.6rem; margin-bottom: 20px; color: var(--color-primary);">อะไรคือวงจรอับ (Deadlock)?</h3>
+          <p style="margin-bottom: 20px;">
+            ในระบบปฏิบัติการคอมพิวเตอร์ <strong>วงจรอับ (Deadlock)</strong> คือ สภาวะที่ทำงานต่อไม่ได้ ซึ่งเกิดขึ้นเมื่อโปรเซสตั้งแต่ 2 โปรเซสขึ้นไป เกิดการหยุดชะงักอย่างถาวรเนื่องจากต่างฝ่ายต่างถือครองทรัพยากรบางส่วนไว้ และปฏิเสธที่จะปล่อยมัน ในขณะที่ยังคงเฝ้ารอทรัพยากรชิ้นอื่นที่โปรเซสตัวอื่นถือครองอยู่
+          </p>
+          <p style="margin-bottom: 20px;">
+            เปรียบเสมือนกับเหตุการณ์ <strong>"สะพานรถสวนกันแบบเลนเดียว (Narrow Bridge Analogy)"</strong> เมื่อรถสองคันเคลื่อนที่สวนทางกันเข้ามาจากคนละฝั่งจนมาพบกันตรงกลางสะพาน หากต่างฝ่ายต่างไม่มีใครยอมถอยรถของตนเองหลบให้อีกฝั่ง รถทั้งคู่ก็จะค้างอยู่กลางสะพานนั้นตลอดไป ส่งผลให้ถนนเส้นนั้นอัมพาตใช้งานไม่ได้
+          </p>
+        </div>
+
+        <div class="narrow-bridge-container">
+          <h4 style="font-family: var(--font-heading); font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span>🚗</span> จำลองสถานการณ์: สะพานรถสวนกัน
+          </h4>
+          <p style="font-size: 0.9rem;">ลองปรับแถบสไลด์ด้านล่างเพื่อเลื่อนรถยนต์ทั้งสองคันให้มาเจอกันที่กึ่งกลางสะพาน</p>
+          
+          <div class="bridge-interactive">
+            <div class="bridge-graphic-wrapper">
+              <div class="river"></div>
+              <div class="bridge"></div>
+              <div class="car car-left" id="car-left">🚗</div>
+              <div class="car car-right" id="car-right">🚙</div>
+            </div>
+            
+            <input type="range" min="0" max="100" value="0" class="slider-control" id="bridge-slider">
+            
+            <div class="bridge-status-alert status-ok" id="bridge-status">
+              ✅ สภาวะปกติ: รถยนต์สามารถเคลื่อนที่สวนทางกันได้หากยังไม่จ๊ะเอ๋กันบนสะพาน
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Coffman Conditions -->
+      <div style="margin-top: 80px;">
+        <h3 style="text-align: center; font-size: 1.6rem; margin-bottom: 40px;">เงื่อนไข 4 ประการที่ทำให้เกิด Deadlock</h3>
+        <p style="text-align: center; max-width: 800px; margin: -20px auto 40px auto; color: var(--text-muted);">
+          Deadlock จะเกิดขึ้นได้ก็ต่อเมื่อมีเงื่อนไขทั้ง 4 ข้อนี้เกิดขึ้นพร้อมกันในระบบอย่างสมบูรณ์แบบ หากเราสามารถทำลายเงื่อนไขข้อใดข้อหนึ่งได้ สภาวะวงจรอับก็จะไม่เกิดขึ้น!
+        </p>
+
+        <div class="conditions-grid">
+          <!-- Condition 1 -->
+          <div class="cond-card">
+            <div class="cond-num">01</div>
+            <div class="cond-title">
+              <span>🔒</span> Mutual Exclusion
+            </div>
+            <div class="cond-desc">
+              <strong>การครอบครองแบบไม่แบ่งปัน:</strong> ทรัพยากรบางชิ้นมีลักษณะไม่เปิดเผยให้ใช้ร่วมกันในเวลาเดียวกันได้ (เช่น เครื่องพิมพ์ 1 เครื่อง ใช้ได้ทีละ 1 โปรเซสเท่านั้น)
+            </div>
+          </div>
+
+          <!-- Condition 2 -->
+          <div class="cond-card">
+            <div class="cond-num">02</div>
+            <div class="cond-title">
+              <span>🤝</span> Hold and Wait
+            </div>
+            <div class="cond-desc">
+              <strong>การถือครองและรอคอย:</strong> โปรเซสที่ถือครองทรัพยากรอยู่บางส่วนแล้ว ยังสามารถทำเรื่องขอทรัพยากรชิ้นอื่นเพิ่มเติมได้โดยที่ไม่ต้องปล่อยของเดิมที่มีอยู่ก่อนหน้า
+            </div>
+          </div>
+
+          <!-- Condition 3 -->
+          <div class="cond-card">
+            <div class="cond-num">03</div>
+            <div class="cond-title">
+              <span>🚫</span> No Preemption
+            </div>
+            <div class="cond-desc">
+              <strong>ไม่สามารถแทรกแซงแย่งชิงได้:</strong> ระบบปฏิบัติการไม่สามารถเข้าไปบังคับริบเอาทรัพยากรคืนมาจากโปรเซสที่ถือครองอยู่ได้ ต้องรอให้โปรเซสปล่อยคืนเองตามสมัครใจ
+            </div>
+          </div>
+
+          <!-- Condition 4 -->
+          <div class="cond-card">
+            <div class="cond-num">04</div>
+            <div class="cond-title">
+              <span>🔄</span> Circular Wait
+            </div>
+            <div class="cond-desc">
+              <strong>การรอคอยเป็นวงกลม:</strong> เกิดห่วงโซ่การรอคอยขึ้นในลักษณะวนลูป เช่น P1 รอ R2 ที่อยู่กับ P2, P2 ก็รอ R1 ที่อยู่กับ P1 วนรอบเป็นวงกลมโดยไม่มีวันสิ้นสุด
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resource Allocation Graph (RAG) Section -->
+  <section class="section" id="rag">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">แผนภาพจัดสรรทรัพยากร (Resource Allocation Graph)</h2>
+        <p class="section-subtitle">เครื่องมือช่วยวิเคราะห์สภาวะ Deadlock ในรูปแบบกราฟทิศทางแบบมีปฏิสัมพันธ์</p>
+      </div>
+
+      <div class="content-grid" style="grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start;">
+        <div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 16px; color: var(--color-primary);">การอ่านแผนภาพ RAG</h3>
+          <p style="margin-bottom: 15px; font-size: 0.95rem;">
+            แผนภาพจัดสรรทรัพยากร (RAG) ประกอบด้วยสองส่วนหลัก:
+          </p>
+          <ul style="margin-left: 20px; margin-bottom: 20px; font-size: 0.95rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px;">
+            <li><strong>โหนดรูปวงกลม (Circle Node):</strong> แทน <strong>โปรเซส (Process)</strong> เช่น P1, P2</li>
+            <li><strong>โหนดรูปสี่เหลี่ยม (Rectangle Node):</strong> แทน <strong>ทรัพยากร (Resource)</strong> เช่น R1, R2 โดยจุดดำข้างในแทนจำนวน Instance ที่ว่างอยู่</li>
+            <li><strong>ลูกศรชี้จาก R ไปยัง P:</strong> ทรัพยากรถูกจองและจัดสรร (Allocated) ให้แก่โปรเซสนั้น</li>
+            <li><strong>ลูกศรชี้จาก P ไปยัง R:</strong> โปรเซสต้องการใช้และกำลังร้องขอ (Request) ทรัพยากรนั้น</li>
+          </ul>
+          <p style="font-size: 0.95rem; border-left: 3px solid var(--color-secondary); padding-left: 12px; margin-bottom: 20px;">
+            💡 <em>ลองคลิกที่โหนดตัวอักษรต่างๆ บนหน้ากระดานจำลอง หรือกดปุ่มพรีเซ็ตด้านขวาเพื่อศึกษาพฤติกรรมการเกิดลูป Deadlock ทันที!</em>
+          </p>
+        </div>
+
+        <!-- Dynamic Graph Container -->
+        <div class="rag-wrapper">
+          <div class="rag-header">
+            <h4 style="font-family: var(--font-heading); font-weight:600;">บอร์ดจำลองโครงสร้าง RAG (P1, P2, R1, R2)</h4>
+            <div class="rag-controls">
+              <button class="btn btn-secondary" id="btn-preset-safe" style="padding: 8px 16px; font-size:0.85rem;">สถานะปลอดภัย (Safe)</button>
+              <button class="btn btn-secondary" id="btn-preset-deadlock" style="padding: 8px 16px; font-size:0.85rem; background-color: var(--color-danger-light); color: var(--color-danger); border-color: rgba(192, 88, 71, 0.3);">เกิดเดดล็อก (Deadlock)</button>
+              <button class="btn btn-secondary" id="btn-reset-graph" style="padding: 8px 16px; font-size:0.85rem;">รีเซ็ตกราฟ</button>
+            </div>
+          </div>
+          <div class="rag-body">
+            <div class="rag-canvas-panel">
+              <!-- SVG CANVAS -->
+              <svg class="rag-canvas" viewBox="0 0 600 400" id="rag-svg">
+                <!-- Marker definitions for arrows -->
+                <defs>
+                  <marker id="arrow-allocated" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4D7C5D" />
+                  </marker>
+                  <marker id="arrow-requested" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E5A93B" />
+                  </marker>
+                  <marker id="arrow-danger" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C05847" />
+                  </marker>
+                  <marker id="arrow-default" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B5AAA1" />
+                  </marker>
+                </defs>
+
+                <!-- Directed Edges (Lines) -->
+                <!-- Edge: R1 -> P1 (Allocated) -->
+                <path id="edge-R1-P1" class="rag-edge" d="M 300,95 L 175,180" />
+                <!-- Edge: P1 -> R2 (Request) -->
+                <path id="edge-P1-R2" class="rag-edge" d="M 170,215 L 270,295" />
+                <!-- Edge: R2 -> P2 (Allocated) -->
+                <path id="edge-R2-P2" class="rag-edge" d="M 300,305 L 425,220" />
+                <!-- Edge: P2 -> R1 (Request) -->
+                <path id="edge-P2-R1" class="rag-edge" d="M 430,180 L 330,95" />
+
+                <!-- Nodes -->
+                <!-- Process P1 (Left Circle) -->
+                <g class="rag-node" id="node-P1" transform="translate(150, 200)">
+                  <circle class="rag-node-circle" r="25" />
+                  <text class="rag-node-text" y="1">P1</text>
+                </g>
+
+                <!-- Process P2 (Right Circle) -->
+                <g class="rag-node" id="node-P2" transform="translate(450, 200)">
+                  <circle class="rag-node-circle" r="25" />
+                  <text class="rag-node-text" y="1">P2</text>
+                </g>
+
+                <!-- Resource R1 (Top Rect) -->
+                <g class="rag-node" id="node-R1">
+                  <rect class="rag-node-rect" x="270" y="45" width="60" height="50" />
+                  <text class="rag-node-text" x="300" y="65">R1</text>
+                  <!-- Resource Dot (Instance) -->
+                  <circle cx="300" cy="82" r="3.5" fill="#2C2A29" />
+                </g>
+
+                <!-- Resource R2 (Bottom Rect) -->
+                <g class="rag-node" id="node-R2">
+                  <rect class="rag-node-rect" x="270" y="280" width="60" height="50" />
+                  <text class="rag-node-text" x="300" y="300">R2</text>
+                  <!-- Resource Dot (Instance) -->
+                  <circle cx="300" cy="317" r="3.5" fill="#2C2A29" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Graph Explanation Panel -->
+            <div class="rag-info-panel">
+              <div class="rag-status-box status-ok" id="rag-status-box">
+                <span id="rag-status-text">ระบบอยู่ในสถานะปลอดภัย ไม่มีการตรวจพบสภาวะการค้างรอ</span>
+              </div>
+
+              <div class="rag-legend">
+                <h5 style="font-family: var(--font-heading); font-weight:600; font-size: 0.9rem;">คำอธิบายสัญลักษณ์และประเภทเส้น:</h5>
+                <div class="legend-item">
+                  <div class="legend-node" style="border-radius: 50%;"></div>
+                  <span>โหนดโปรเซส (Process Node)</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-node"></div>
+                  <span>โหนดทรัพยากร (Resource Node)</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-success);"></div>
+                  <span>เส้นจัดสรร (Allocated Edge): ถือครองทรัพยากรแล้ว</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-secondary); border: 1.5px dashed var(--color-secondary);"></div>
+                  <span>เส้นร้องขอ (Request Edge): กำลังรอคอยทรัพยากร</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-danger);"></div>
+                  <span>เส้น Deadlock (ตรวจพบวงจรของการติดขัด)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS Scheduler Game Section -->
+  <section class="section section-alt" id="game">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">เกมจำลองจัดสรรทรัพยากร (OS Resource Scheduler)</h2>
+        <p class="section-subtitle">สวมบทบาทเป็นตัวระบบปฏิบัติการเพื่อตัดสินใจจัดสรรทรัพยากรป้องกันการเดดล็อกของระบบ</p>
+      </div>
+
+      <div class="game-container">
+        <!-- Game Screen Overlays -->
+        <div class="game-overlay" id="game-overlay">
+          <div class="game-overlay-content" id="game-overlay-content">
+            <div class="overlay-icon">🎮</div>
+            <div class="overlay-title">หลีกเลี่ยงสภาวะอับ (Deadlock Avoidance)!</div>
+            <p>
+              คุณคือระบบปฏิบัติการที่มีทรัพยากรจำกัด แต่ละโปรเซสจะมี <strong>"สิทธิ์ถือครองปัจจุบัน (Alloc)"</strong> และ <strong>"โควตาความต้องการสูงสุด (Max Need)"</strong> เมื่อระบบประมวลผลไปเรื่อยๆ โปรเซสจะส่งคำขอเพิ่มเข้ามา
+            </p>
+            <p style="font-weight: 600; color: var(--color-primary);">
+              หน้าที่ของคุณคือเลือกว่าจะ: <br>
+              "อนุญาตให้รับทรัพยากรทันที" หรือ "สั่งให้รอไปก่อน" <br>
+              เพื่อรับประกันว่าหลังจากนั้นระบบจะยังอยู่คงเดิมได้อย่างปลอดภัย (Safe State)!
+            </p>
+            <button class="btn btn-primary" id="btn-start-game">เริ่มเล่นเกมระดับที่ 1</button>
+          </div>
+        </div>
+
+        <!-- Game Interface -->
+        <div class="game-header">
+          <div class="game-title-area">
+            <span class="game-badge">OS Manager</span>
+            <h3 style="font-size:1.25rem;">ระบบจัดการหลีกเลี่ยงสภาวะอับ</h3>
+          </div>
+          <div class="game-stats">
+            <div class="game-stat-card">
+              <span class="game-stat-label">ระดับด่าน:</span>
+              <span class="game-stat-value" id="game-val-level">1</span>
+            </div>
+            <div class="game-stat-card">
+              <span class="game-stat-label">คะแนน OS:</span>
+              <span class="game-stat-value" id="game-val-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-playboard">
+          <!-- Left side: Available and Process details -->
+          <div class="game-left">
+            <h4 style="font-family: var(--font-heading); font-size:1.05rem; font-weight:600;">ทรัพยากรว่างในระบบ (Available / Total)</h4>
+            <div class="resources-grid" id="game-resources-grid">
+              <!-- Rendered via JS -->
+            </div>
+
+            <h4 style="font-family: var(--font-heading); font-size:1.05rem; font-weight:600; margin-top:10px;">รายการโปรเซสในหน่วยความจำ (Allocated / Max Need)</h4>
+            <div class="process-list" id="game-process-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Right side: Actions, logs, decisions -->
+          <div class="game-right">
+            <div class="decision-panel">
+              <div class="decision-header">คำร้องขอจัดสรรทรัพยากรในรอบคิว</div>
+              <div class="decision-request-alert" id="game-request-alert">
+                <!-- Dynamic request -->
+                ไม่มีรายการคำร้องขอในขณะนี้
+              </div>
+              <div class="decision-actions">
+                <button class="btn btn-grant" id="game-btn-grant" disabled>✅ อนุญาต (Grant)</button>
+                <button class="btn btn-delay" id="game-btn-delay" disabled>⏳ ชะลอไว้ (Delay)</button>
+              </div>
+            </div>
+
+            <div class="game-log-panel">
+              <div class="game-log-title">บันทึกประวัติการทำงานของระบบ (OS Terminal Logs)</div>
+              <div class="game-logs" id="game-logs">
+                <div class="log-entry info">[10:00:00] รอการเตรียมระบบเพื่อเปิดการแสดงผล...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="section" id="quiz">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">แบบทดสอบวัดความเข้าใจ</h2>
+        <p class="section-subtitle">ทดสอบความรู้และหลักการแก้ไขปัญหาเกี่ยวกับสภาวะวงจรอับ (Deadlock)</p>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz-container">
+        <!-- Rendered via JS -->
+        <div class="quiz-progress-bar-container">
+          <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+        </div>
+        <div class="quiz-header">
+          <span id="quiz-progress-text">ข้อที่ 1 จาก 5</span>
+          <span>แบบทดสอบความเข้าใจ</span>
+        </div>
+        <div class="quiz-question" id="quiz-question">กำลังโหลดแบบทดสอบ...</div>
+        <div class="quiz-options" id="quiz-options">
+          <!-- Options list rendering -->
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback">
+          <!-- Correct / Wrong explanations -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-title">สื่อการสอนเรื่องวงจรอับ (Deadlock) ของระบบปฏิบัติการ</div>
+      <p style="margin-bottom: 12px;">พัฒนาขึ้นเพื่อวัตถุประสงค์ในการเป็นสื่อการสอนสาขาวิชาวิศวกรรมคอมพิวเตอร์และเทคโนโลยีสารสนเทศ</p>
+      <p>© 2026 Interactive OS Learning Portal. สื่อนี้ได้รับการออกแบบอย่างประณีตด้วยธีมสีอบอุ่น สบายสายตา</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
